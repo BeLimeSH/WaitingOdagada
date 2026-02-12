@@ -1,3 +1,12 @@
 odagada/
 __pycache__/
 *.pyc
+
+# SQLite DB 파일 제외
+*.db
+*.sqlite3
+
+# 혹시 모를 임시 파일들도 제외
+*.db-journal
+*.db-shm
+*.db-wal
