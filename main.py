@@ -7,6 +7,8 @@ from database import engine, SessionLocal
 #프론트엔드 추가
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse, RedirectResponse
+# static 파일 연결
+from fastapi.staticfiles import StaticFiles
 
 # 서버 시작 시 테이블 자동 생성 (자바의 ddl-auto: create 같은 기능)
 models.Base.metadata.create_all(bind=engine)
@@ -23,6 +25,9 @@ def get_db():
         yield db
     finally:
         db.close()
+
+# static 폴더 연결 (자바의 ResourceHandler 설정과 비슷해)
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 # 1. 홈 화면 (index.html)
