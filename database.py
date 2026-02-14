@@ -15,3 +15,15 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # 4. Entity들이 상속받을 기본 클래스
 Base = declarative_base()
+
+# DB 세션 의존성 주입 함수
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+def create_tables():
+    import models  # 순환 참조 방지를 위해 함수 안에서 임포트!
+    Base.metadata.create_all(bind=engine)
